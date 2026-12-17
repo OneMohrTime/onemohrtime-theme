@@ -76,38 +76,31 @@ $footer-border: 3px solid $black--lighter;
 }
 
 .c-footer__extra {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     padding-top: $gutter-sm;
     padding-bottom: $gutter-sm;
-
-    img {
-        display: none;
-        visibility: hidden;
-    }
+    font-size: $font-base-sm;
+    font-weight: $font-bold;
+    line-height: $line-height;
 
     // screen at or above 900px
     @include media(">=medium") {
         flex: 1 1 100%;
-        font-size: $font-base-sm;
-        font-weight: $font-bold;
-        line-height: $line-height;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
 
     // screen at or above 1200px
     @include media(">=large") {
         font-size: $font-meta;
-
-        img {
-            display: block;
-            visibility: visible;
-        }
     }
 
     // screen below 900px
     @include media("<medium") {
-        @include caption();
+        text-align: center;
+        p + p {
+            margin-top: $small-spacing;
+        }
     }
 }
 
