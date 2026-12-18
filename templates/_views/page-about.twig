@@ -58,14 +58,6 @@
             </div>
         </section>
 
-        {% if post.content %}
-            <section class="c-intro">
-                <div class="u-wysiwyg" data-scroll-trigger>
-                    {{ post.content }}
-                </div>
-            </section>
-        {% endif %}
-
         {% include '_partials/page-builder.twig' with {
             params: {
                 sections: pageBuilder
@@ -76,11 +68,16 @@
             {% include '_components/marquee.twig' %}
         </section>
 
-        <figure class="o-section is-social-feed">
-            {% apply shortcodes %}
-                [instagram-feed feed=2]
-            {% endapply %}
-        </figure>
+        <section class="o-section is-social-feed" data-scroll-trigger>
+            <div class="u-wysiwyg" data-scroll-trigger>
+                {{ post.content }}
+            </div>
+            <figure class="c-instagram">
+                {% apply shortcodes %}
+                    [instagram-feed feed=1]
+                {% endapply %}
+            </figure>
+        </section>
 
         <section class="o-section is-contact">
             {% include '_components/cta.twig' with {
