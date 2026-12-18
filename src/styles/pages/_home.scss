@@ -102,10 +102,6 @@
         padding-top: $gutter;
         padding-bottom: $gutter;
 
-        & > .u-link.has-icon {
-            display: none;
-        }
-
         .u-headline {
             margin-bottom: $small-spacing;
         }
@@ -158,13 +154,6 @@
             padding-top: $gutter-lg;
             padding-bottom: $gutter-lg;
 
-            & > .u-link.has-icon {
-                display: inline-flex;
-                margin-left: auto;
-                font-weight: $font-bold;
-                line-height: $line-height;
-            }
-
             .u-headline {
                 flex: 0 1 auto;
                 margin-bottom: 0;
@@ -193,26 +182,21 @@
 
     // Gallery Section
     .o-section.is-gallery {
+        @include padding();
+        padding-top: $gutter;
+        padding-bottom: $gutter;
 
-        .swiper-controls {
-            @include padding();
-            margin-bottom: $gutter;
-
-            .u-link.has-icon {
-                display: none;
-            }
+        & > .u-link.has-icon {
+            display: none;
         }
 
-        .swiper-wrapper {
-            box-sizing: border-box;
+        .u-eyebrow {
+            margin-top: auto;
+            color: $white;
         }
 
-        .swiper-slide {
-            box-sizing: border-box;
-
-            @include first(1) {
-                margin-left: $gutter-sm;
-            }
+        .u-headline {
+            margin-bottom: $small-spacing;
         }
 
         .c-card {
@@ -270,290 +254,161 @@
             }
         }
 
-        .u-eyebrow {
-            margin-top: auto;
-            color: $white;
-        }
-
-        .u-headline {
-            margin-bottom: $small-spacing;
-        }
-
-        // screen at or above 600px
-        @include media(">=small") {
-            .swiper-controls {
-                display: flex;
-                align-items: center;
-                text-align: left;
-            }
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter;
-                }
-            }
-            .u-headline {
-                margin-right: $small-spacing;
-                margin-bottom: 0;
-            }
-        }
-
-        // screen at or above 900px
-        @include media(">=medium") {
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter-lg;
-                }
-            }
-        }
-
         // screen at or above 1200px
         @include media(">=large") {
-            .swiper-controls {
-                .u-link.has-icon {
-                    display: inline-flex;
-                    margin-top: auto;
-                    margin-left: auto;
-                    font-weight: $font-bold;
-                    line-height: $line-height;
-                }
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            row-gap: $gutter;
+            padding-top: $gutter-lg;
+            // padding-bottom: $gutter-lg;
+
+            & > .u-link.has-icon {
+                display: inline-flex;
+                margin-left: auto;
+                font-weight: $font-bold;
+                line-height: $line-height;
             }
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter-xl;
-                }
+
+            .u-headline {
+                flex: 0 1 auto;
+                margin-bottom: 0;
             }
+
+            .c-grid {
+                flex: 1 1 100%;
+                // align-items: stretch;
+            }
+
             .c-card .u-wysiwyg {
                 font-size: $font-base;
             }
         }
-
-        // screen at or above 1500px
-        @include media(">=big") {
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter-lg;
-                }
-            }
-        }
-
-        // screen at or above 1800px
-        @include media(">=huge") {
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: calc((100% - $container-width) / 2);
-                }
-            }
-        }
     }
 
-    // Instagram & Content Section
-    .o-section.is-social-feed {
+    // Clients Section
+    .o-section.is-clients {
         @include padding();
-        padding-top: $gutter;
         padding-bottom: $gutter;
-        background-color: $black;
-        color: $white;
+        text-align: center;
 
-        .c-instagram {
-            margin-top: $gutter;
+        .c-grid {
+            margin-top: $gutter-sm;
+        }
 
-            #sb_instagram {
-                padding-bottom: 0 !important;
-                #sbi_images {
-                    padding-top: 0;
-                    padding-bottom: 0;
-                    .sbi_item {
-                        transition: opacity $speed $bezier-slide,
-                                    transform $speed $bezier-slide;
-                    }
-                    .sbi_photo {
-                        transition: opacity $speed $bezier-slide;
-                    }
-                }
-            }
+        .c-grid__item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: $gutter-xs;
+            background-color: $white--dark;
+            aspect-ratio: 16 / 9;
         }
 
         // screen at or above 900px
         @include media(">=medium") {
-            display: flex;
-            align-items: flex-start;
-            column-gap: $gutter;
-
-            .u-wysiwyg {
-                flex: 1 1 50%;
-                position: sticky;
-                top: 0;
-                max-width: calc(50% - $gutter-sm);
-            }
-
-            .c-instagram {
-                flex: 1 1 50%;
-                position: sticky;
-                top: 0;
-                height: 100vh;
-                max-width: calc(50% - $gutter-sm);
-                margin-top: 0;
-                overflow: hidden;
-
-                &::before {
-                    content: "";
-                    position: absolute;
-                    left: 0;
-                    right: 0;
-                    bottom: 0;
-                    display: block;
-                    width: 100%;
-                    height: $gutter-xl;
-                    background-image: linear-gradient(to bottom, fade-out($black, 1) 0, fade-out($black, 0.2) 80%, fade-out($black, 0) 100%);
-                    z-index: 1;
-                }
+            .c-grid {
+                justify-content: center;
             }
         }
 
         // screen at or above 1200px
         @include media(">=large") {
-            .u-wysiwyg {
-                flex-basis: 60%;
-                max-width: calc(60% - $gutter-sm);
-            }
-            .c-instagram {
-                flex-basis: 40%;
-                max-width: calc(40% - $gutter-sm);
-            }
+            padding-bottom: $gutter-lg;
         }
     }
 
-    // Case Studies
-    .o-section.is-case-studies {
-        display: flex;
-        flex-direction: column;
-        row-gap: $gutter;
+    // Approach Section
+    .o-section.is-approach {
+        @include padding();
         padding-top: $gutter;
         padding-bottom: $gutter;
 
-        .swiper-controls {
-            @include padding();
-            position: relative;
-            top: auto;
-            justify-content: flex-start;
-            transform: translate(0, 0);
-            margin-bottom: $gutter;
+        .c-repeater {
+            &::before {
+                display: none;
+            }
+            &[open],
+            .c-repeater__summary:hover,
+            .c-repeater__summary:focus {
+                .c-repeater__title {
+                    transform: translateX(1.25em);
+                }
+                .c-media__svg {
+                    transform: translate(1em, -50%);
+                    opacity: 1;
+                }
+            }
+            &[open] {
+                .c-media__svg {
+                    transform: translate(1em, -50%) rotate(45deg) !important;
+                    color: $yellow;
+                }
+            }
+        }
 
-            .u-link.has-icon {
+        .c-repeater__summary {
+            position: relative;
+
+            .c-media__svg {
+                position: absolute;
+                top: 50%;
+                right: 100%;
+                transform: translate(0, -50%);
+                transition: transform $speed $bezier-back,
+                            opacity $speed $bezier-slide;
+                opacity: 0;
+                font-size: $font-h4;
+                color: $black--lightest;
+            }
+        }
+
+        .c-repeater__title {
+            @include heading();
+            transition: transform $speed $bezier-slide;
+        }
+
+        .c-repeater__body {
+            strong {
+                @include tagline();
+                letter-spacing: rem(2px);
+                color: $gray--darkest;
+            }
+            .c-media {
                 display: none;
             }
         }
 
         .u-headline {
-            display: block;
-            text-align: center;
-            line-height: 1em;
-        }
-
-        .swiper-slide {
-            @include first(1) {
-                margin-left: $gutter-sm;
-            }
-        }
-
-        .c-button-group {
-            justify-content: center;
-
-            .c-button {
-                flex: 0 1 auto;
-            }
-        }
-
-        // screen at or above 600px
-        @include media(">=small") {
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter;
-                }
-            }
-        }
-
-        // screen at or above 900px
-        @include media(">=medium") {
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter-lg;
-                }
-            }
-        }
-
-        // screen at or above 1200px
-        @include media(">=large") {
-            row-gap: $gutter-lg;
-            padding-top: $gutter-lg;
-            padding-bottom: $gutter-lg;
-
-            .swiper-controls {
-                .u-link.has-icon {
-                    display: inline-flex;
-                    margin-top: auto;
-                    margin-left: auto;
-                    font-weight: $font-bold;
-                    line-height: $line-height;
-                    pointer-events: auto;
-                }
-            }
-
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter-xl;
-                }
-            }
-
-            .c-button.c-button--large {
-                display: none;
-            }
-        }
-
-        // screen at or above 1500px
-        @include media(">=big") {
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: $gutter-lg;
-                }
-            }
-        }
-
-        // screen at or above 1800px
-        @include media(">=huge") {
-            .swiper-slide {
-                @include first(1) {
-                    margin-left: calc((100% - $container-width) / 2);
-                }
-            }
-        }
-    }
-
-    // Travel Section
-    .o-section.is-travel {
-        @include padding();
-        padding-top: $gutter;
-        padding-bottom: $gutter;
-        text-align: center;
-
-        // screen at or above 900px
-        @include media(">=medium") {
-            text-align: left;
+            @include underlined();
+            margin-bottom: $small-spacing;
         }
 
         // screen at or above 1200px
         @include media(">=large") {
             padding-top: $gutter-lg;
             padding-bottom: $gutter-lg;
+
+            .c-repeater__body {
+                display: flex;
+                column-gap: $gutter-sm;
+                .u-wysiwyg {
+                    flex: 0 1 percentage(3/5);
+                }
+                .c-media {
+                    flex: 0 1 percentage(2/5);
+                    display: block;
+                }
+                .c-media__image {
+                    aspect-ratio: 1 / 1;
+                    object-fit: cover;
+                }
+            }
         }
     }
 
     // Marquee Section
     .o-section.is-shop {
         background-image: linear-gradient(to bottom, transparent 50%, $black 50%);
-
-        // screen at or above 900px
-        @include media(">=medium") {
-        }
     }
 }

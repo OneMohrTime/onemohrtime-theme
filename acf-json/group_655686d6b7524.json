@@ -207,23 +207,6 @@
             "new_lines": "br"
         },
         {
-            "key": "field_6a3ab765ac067",
-            "label": "Dribbble Link",
-            "name": "footer_dribbble",
-            "aria-label": "",
-            "type": "link",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "40",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "array",
-            "allow_in_bindings": 1
-        },
-        {
             "key": "field_6a009efe7796b",
             "label": "Small Text",
             "name": "footer_small",
@@ -579,7 +562,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "allow_ai_access": false,
+    "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1782233213
+    "modified": 1797523878
 }

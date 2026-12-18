@@ -75,22 +75,84 @@
         padding-bottom: $gutter;
     }
 
-    // Instagram Section
+    // Marquee Section
+    .o-section.is-shop {
+        background-image: linear-gradient(to bottom, transparent 50%, $black 50%);
+    }
+
+    // Instagram & Content Section
     .o-section.is-social-feed {
         @include padding();
+        padding-top: $gutter;
+        padding-bottom: $gutter;
+        background-color: $black;
+        color: $white;
 
-        #sb_instagram {
-            padding-bottom: 0 !important;
-            #sbi_images {
-                padding-top: $gutter;
-                padding-bottom: $gutter;
-                .sbi_item {
-                    transition: opacity $speed $bezier-slide,
-                                transform $speed $bezier-slide;
+        .c-instagram {
+            margin-top: $gutter;
+
+            #sb_instagram {
+                padding-bottom: 0 !important;
+                #sbi_images {
+                    padding-top: 0;
+                    padding-bottom: 0;
+                    .sbi_item {
+                        transition: opacity $speed $bezier-slide,
+                                    transform $speed $bezier-slide;
+                    }
+                    .sbi_photo {
+                        transition: opacity $speed $bezier-slide;
+                    }
                 }
-                .sbi_photo {
-                    transition: opacity $speed $bezier-slide;
+            }
+        }
+
+        // screen at or above 900px
+        @include media(">=medium") {
+            display: flex;
+            align-items: flex-start;
+            column-gap: $gutter;
+
+            .u-wysiwyg {
+                flex: 1 1 50%;
+                position: sticky;
+                top: 0;
+                max-width: calc(50% - $gutter-sm);
+            }
+
+            .c-instagram {
+                flex: 1 1 50%;
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                max-width: calc(50% - $gutter-sm);
+                margin-top: 0;
+                overflow: hidden;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    display: block;
+                    width: 100%;
+                    height: $gutter-xl;
+                    background-image: linear-gradient(to bottom, fade-out($black, 1) 0, fade-out($black, 0.2) 80%, fade-out($black, 0) 100%);
+                    z-index: 1;
                 }
+            }
+        }
+
+        // screen at or above 1200px
+        @include media(">=large") {
+            .u-wysiwyg {
+                flex-basis: 60%;
+                max-width: calc(60% - $gutter-sm);
+            }
+            .c-instagram {
+                flex-basis: 40%;
+                max-width: calc(40% - $gutter-sm);
             }
         }
     }

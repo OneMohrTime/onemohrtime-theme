@@ -72,6 +72,11 @@
                 "param": "post_type",
                 "operator": "==",
                 "value": "page"
+            },
+            {
+                "param": "page_type",
+                "operator": "!=",
+                "value": "front_page"
             }
         ],
         [
@@ -91,5 +96,8 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1753464468
+    "display_title": "",
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1797527593
 }
