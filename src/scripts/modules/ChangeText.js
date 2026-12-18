@@ -7,12 +7,6 @@
 // =============================================================================
 import { module as es6Module } from 'modujs';
 import gsap from 'gsap';
-import { TextPlugin } from 'gsap/TextPlugin';
-import { SplitText } from 'gsap/SplitText';
-
-// Register the Text plugin
-gsap.registerPlugin(TextPlugin);
-gsap.registerPlugin(SplitText);
 
 // Set default function and extend it ontop of our imported 'module'
 // =============================================================================
@@ -25,7 +19,7 @@ export default class extends es6Module {
 
     // Defaults
     this.classes = [];
-    this.text = '';
+    this.headlineContext = null;
   }
 
   // Init module
@@ -33,49 +27,67 @@ export default class extends es6Module {
   init() {
     // Vars
     this.classes = this.el.classList;
-    this.text = this.el.dataset.text;
 
     // Determine which Swiper to configure depending on the class
-    if (this.classes.contains('js-home-tagline')) {
-      this.homepageTagline();
-    }
-    if (this.classes.contains('js-home-headline')) {
-      this.bannerHeadline();
+    if (this.el.querySelector('span[id^="headline-"]')) {
+      this.approachHeadline();
     }
   }
 
-  // Homepage Tagline
+  // Approach Headlines
   // =========================================================================
-  homepageTagline() {
-    gsap.to(this.el, {
-      duration: 2,
-      text: this.text,
-      delay: 1.5,
-      ease: 'none',
-    });
-  }
+  approachHeadline() {
+    const headlines = Array.from(
+      this.el.querySelectorAll('span[id^="headline-"]')
+    ).sort((a, b) => a.id.localeCompare(b.id, undefined, {
+      numeric: true
+    }));
 
-  // Banner Headlines
-  // =========================================================================
-  bannerHeadline() {
-      // split elements with the utility class into lines, words and characters
-      // whenever you use autoSplit: true, ALWAYS create your animations in the onSplit()
-      SplitText.create('.u-split', {
-        type: 'words,lines',
-        autoSplit: true,
-        onSplit(self) {
-          // now animate the characters in a staggered fashion
-          return gsap.from(self.words, {
-            duration: 0.5,
-            y: 36,        // animate from 36px below
-            autoAlpha: 0, // fade in from opacity: 0 and visibility: hidden
-            stagger: 0.1  // 0.1 seconds between each
-          });
-        }
+    this.headlineContext = gsap.context(() => {
+      gsap.set(this.el, {
+        display: 'flex',
+        flexDirection: 'column',
       });
+      gsap.set(headlines, {
+        display: 'none',
+        autoAlpha: 0,
+        clipPath: 'inset(100% 0% 0% 0%)',
+      });
+
+      const timeline = gsap.timeline({ repeat: -1 });
+
+      headlines.forEach(headline => {
+        timeline
+          .set(headline, {
+            display: 'block',
+            autoAlpha: 1,
+          })
+          .fromTo(headline, {
+            clipPath: 'inset(100% 0% 0% 0%)',
+          }, {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.65,
+            ease: 'power3.out',
+          })
+          .to({}, {
+            duration: 1.4,
+          })
+          .to(headline, {
+            clipPath: 'inset(100% 0% 0% 0%)',
+            duration: 0.45,
+            ease: 'power2.in',
+          })
+          .set(headline, {
+            display: 'none',
+            autoAlpha: 0,
+          });
+      });
+    }, this.el);
   }
 
   // Destroy
   // =========================================================================
-  destroy() {}
+  destroy() {
+    this.headlineContext?.revert();
+  }
 }
