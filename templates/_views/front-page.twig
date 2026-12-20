@@ -189,7 +189,7 @@
             } only %}
         </section>
 
-        <section class="o-section is-approach">
+        <section class="o-section is-approach" data-scroll-trigger>
             <h2 class="u-headline" data-module-change-text>
                 {% for headline in approachHeadlines %}
                     <span id="headline-{{ loop.index }}"{% if not loop.first %} aria-hidden="true"{% endif %}>{{ headline.headline }}</span>

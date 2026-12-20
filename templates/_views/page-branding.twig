@@ -163,7 +163,30 @@
                 </section>
             {% endif %}
             {% if capabilitiesTabs is not empty %}
-                <section class="o-section is-tabs" data-scroll-trigger data-module-tabs>
+                <section class="o-section is-tabs" data-scroll-trigger>
+                    {% for tab in capabilitiesTabs %}
+                        <details class="c-repeater">
+                            <summary class="c-repeater__summary">
+                                {{ source('_elements/svg/arrow-right.svg') }}
+                                <h3 id="{{ tab.tab_label|sanitize }}" class="c-repeater__title">{{ tab.tab_label }}</h3>
+                            </summary>
+                            <div class="c-repeater__body">
+                                <div class="u-wysiwyg">
+                                    {{ tab.tab_content }}
+                                </div>
+                                {% if tab.tab_image %}
+                                    {% include '_elements/picture.twig' with {
+                                        params: {
+                                            src: tab.tab_image,
+                                            sizes: '(min-width: 1200px) 85vw, 100vw'
+                                        }
+                                    } only %}
+                                {% endif %}
+                            </div>
+                        </details>
+                    {% endfor %}
+                </section>
+                {# <section class="o-section is-tabs" data-scroll-trigger data-module-tabs>
                     <div class="c-tabs" data-scroll-trigger>
                         <div class="c-tabs__nav" role="tablist" aria-label="Capabilities" aria-orientation="vertical">
                         {% for tab in capabilitiesTabs %}
@@ -192,7 +215,7 @@
                         {% endfor %}
                         </div>
                     </div>
-                </section>
+                </section> #}
             {% endif %}
 
             {% if marketCards is not empty %}
