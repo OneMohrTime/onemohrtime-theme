@@ -164,12 +164,13 @@
 
         <section class="o-section is-clients">
             <h2 class="u-heading">Some Folks I've Worked With</h2>
+            <span class="u-tagline">Over the years</span>
+
             <ul class="c-grid has-five-columns" data-scroll-trigger>
                 {% for client in clients %}
                     {% set logo = get_image(client.client_logo) %}
                     <li class="c-grid__item">
                         <img src="{{ logo }}" alt="Logo for {{ client.client_name }}">
-                        {# <img src="{{ logo }}" alt="Logo for {{ client.client_name }}" sizes="auto" srcset="{{ logo.srcset }}"> #}
                     </li>
                 {% endfor %}
             </ul>
@@ -204,12 +205,14 @@
                         <div class="u-wysiwyg">
                             {{ item.details }}
                         </div>
-                        {% include '_elements/picture.twig' with {
-                            params: {
-                                src: item.image,
-                                sizes: '(min-width: 1200px) 85vw, 100vw'
-                            }
-                        } only %}
+                        {% if item.image %}
+                            {% include '_elements/picture.twig' with {
+                                params: {
+                                    src: item.image,
+                                    sizes: '(min-width: 1200px) 85vw, 100vw'
+                                }
+                            } only %}
+                        {% endif %}
                     </div>
                 </details>
             {% endfor %}
