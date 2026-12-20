@@ -325,9 +325,12 @@
         padding-bottom: $gutter;
 
         .c-repeater {
+            max-width: 100%;
+
             &::before {
                 display: none;
             }
+
             &[open],
             .c-repeater__summary:hover,
             .c-repeater__summary:focus {
@@ -339,6 +342,7 @@
                     opacity: 1;
                 }
             }
+
             &[open] {
                 .c-media__svg {
                     transform: translate(1em, -50%) rotate(45deg) !important;

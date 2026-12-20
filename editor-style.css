@@ -35,6 +35,10 @@ mark {
   color: #171409;
 }
 
+.u-large-text {
+  font-size: 1.333em;
+}
+
 .c-button {
   display: inline-block;
   border: 3px #171409 solid;

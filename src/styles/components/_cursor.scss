@@ -7,8 +7,8 @@
     top: 0;
     left: 0;
     display: none;
-    width: 32px;
-    height: 32px;
+    width: 50px;
+    height: 50px;
     pointer-events: none;
     -webkit-user-select: none;
        -moz-user-select: none;
@@ -16,10 +16,12 @@
             user-select: none;
     will-change: transform;
     z-index: 9999;
+    z-index: 900001;
 
     // Using a PNG as the cursor background image
-    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-default.png');
-    background-size: 32px 32px;
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-default-50.png');
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-default-50.png');
+    background-size: 50px 50px;
     background-repeat: no-repeat;
     background-position: center;
 }
@@ -33,27 +35,38 @@
 }
 
 .cursor.cursor--focused {
-    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-pointer.png') !important;
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-pointer-50.png') !important;
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-pointer-50.png') !important;
 }
 
 .cursor.cursor--disabled {
-    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-not-allowed.png') !important;
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-not-allowed-50.png') !important;
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-not-allowed-50.png') !important;
 }
 
 .cursor.cursor--focused-text {
-    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-text.png');
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-text-50.png');
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-text-50.png');
 }
 
 .cursor.cursor--focused-help {
-    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-help.png') !important;
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-help-50.png') !important;
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-help-50.png') !important;
 }
 
 .cursor.cursor--focused-grab {
-    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-grab.png') !important;
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-grab-50.png') !important;
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-grab-50.png') !important;
 }
 
 .cursor.cursor--focused-grabbing {
-    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-grabbing.png') !important;
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-grabbing-50.png') !important;
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-grabbing-50.png') !important;
+}
+
+.cursor.cursor--crosshair {
+    background-image: url('https://onemohrti.me/wp-content/uploads/cursor-crosshair-50.png') !important;
+    // background-image: url('https://onemohrti.ddev.site/wp-content/uploads/cursor-crosshair-50.png') !important;
 }
 
 // Fallback for no JavaScript
