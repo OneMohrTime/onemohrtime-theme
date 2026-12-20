@@ -28,7 +28,7 @@ export default class extends es6Module {
       hideTrueCursor: true,
       focusElements: [
         {
-          elements: 'a, button, input[type="submit"], input[type="button"], select, select:read-only .c-button, .f-button, .c-repeater__summary, .wpforms-icon-choices-item, .flatpickr-input[readonly], .calendly-badge-widget .calendly-badge-content',
+          elements: 'a, button, input[type="submit"], input[type="button"], select, select:read-only .c-button, .f-button, .f-button.is-prev, .f-button.is-next, .c-repeater__summary, .wpforms-icon-choices-item, .flatpickr-input[readonly], .calendly-badge-widget .calendly-badge-content',
           focusClass: 'cursor--focused',
         },
         {
@@ -44,12 +44,16 @@ export default class extends es6Module {
           focusClass: 'cursor--focused-help',
         },
         {
-          elements: 'input[type="range"], .c-gallery__image',
+          elements: 'input[type="range"], .c-gallery__image, .fancybox__viewport.is-draggable',
           focusClass: 'cursor--focused-grab',
         },
         {
-          elements: 'input[type="range"]:focus, input[type="range"]:active, .swiper-scrollbar-drag',
+          elements: 'input[type="range"]:focus, input[type="range"]:active, .swiper-scrollbar-drag, .fancybox__viewport.is-draggable.is-dragging',
           focusClass: 'cursor--focused-grabbing',
+        },
+        {
+          elements: '.c-banner__foreground, .c-banner__tagline, .c-banner__background, .o-section.is-image .c-media, .c-textMedia__media, .c-repeater__body .c-media',
+          focusClass: 'cursor--crosshair',
         },
       ],
     });
