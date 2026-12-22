@@ -16,12 +16,6 @@
     .u-link::before {
         background-color: $gray--darkest !important;
     }
-
-    // screen at or above 1500px
-    @include media(">=big") {
-        border-bottom-left-radius: $border-radius;
-        border-bottom-right-radius: $border-radius;
-    }
 }
 
 .o-site__copyright {
@@ -45,13 +39,5 @@
     // screen at or above 1200px
     @include media(">=large") {
         font-size: $font-base-sm;
-    }
-
-    // screen at or above 1500px
-    @include media(">=big") {
-        border: 3px solid $black;
-        border-top: 0;
-        border-bottom-left-radius: $border-radius;
-        border-bottom-right-radius: $border-radius;
     }
 }

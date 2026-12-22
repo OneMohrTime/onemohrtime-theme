@@ -31,12 +31,6 @@ body {
     &.no-scrollingPlz {
         overflow: hidden;
     }
-
-    // screen at or above 1500px
-    @include media(">=big") {
-        background-color: $black;
-        color: $white;
-    }
 }
 
 /**
@@ -52,24 +46,6 @@ body {
     padding: 0;
     transition: $speed linear;
     z-index: 1;
-
-    // screen at or above 1500px
-    @include media(">=big") {
-        display: flex;
-        flex-direction: column;
-        max-width: $container-width;
-        margin-top: $gutter;
-        margin-left: auto;
-        margin-right: auto;
-        margin-bottom: $gutter;
-    }
-
-    // screen at or above 1800px
-    @include media(">=huge") {
-        max-width: 1600px;
-        margin-top: $gutter-lg;
-        margin-bottom: $gutter-lg;
-    }
 
     // screen at or above 599px
     @include media("<small") {
