@@ -155,16 +155,18 @@
                 </section>
             {% endif %}
 
-            {% if capabilitiesText is not empty %}
-                <section class="o-section is-text">
+            {% if capabilitiesTabs is not empty %}
+                <section class="o-section is-tabs" data-scroll-trigger>
                     <div class="u-wysiwyg" data-scroll-trigger>
                         {{ capabilitiesText }}
                     </div>
-                </section>
-            {% endif %}
-            {% if capabilitiesTabs is not empty %}
-                <section class="o-section is-tabs" data-scroll-trigger>
-                    {% for tab in capabilitiesTabs %}
+                    {% include '_components/dropdowns.twig' with {
+                        params: {
+                            items: capabilitiesTabs,
+                            multiple: false
+                        }
+                    } only %}
+                    {# {% for tab in capabilitiesTabs %}
                         <details class="c-repeater">
                             <summary class="c-repeater__summary">
                                 {{ source('_elements/svg/arrow-right.svg') }}
@@ -184,38 +186,8 @@
                                 {% endif %}
                             </div>
                         </details>
-                    {% endfor %}
+                    {% endfor %} #}
                 </section>
-                {# <section class="o-section is-tabs" data-scroll-trigger data-module-tabs>
-                    <div class="c-tabs" data-scroll-trigger>
-                        <div class="c-tabs__nav" role="tablist" aria-label="Capabilities" aria-orientation="vertical">
-                        {% for tab in capabilitiesTabs %}
-                            {% set tabId = 'capability-tab-' ~ loop.index %}
-                            <button class="c-tabs__tab" id="{{ tabId }}" type="button" role="tab" aria-controls="{{ tabId }}-panel" aria-selected="false">
-                                {{ tab.tab_label }}
-                            </button>
-                        {% endfor %}
-                        </div>
-                        <div class="c-tabs__content">
-                        {% for tab in capabilitiesTabs %}
-                            {% set tabId = 'capability-tab-' ~ loop.index %}
-                            <div class="c-tabs__panel" id="{{ tabId }}-panel" role="tabpanel" aria-labelledby="{{ tabId }}" tabindex="0">
-                                {% if tab.tab_image %}
-                                    {% include '_elements/picture.twig' with {
-                                        params: {
-                                            src: tab.tab_image,
-                                            sizes: '(min-width: 600px) 50vw, 85vw'
-                                        }
-                                    } only %}
-                                {% endif %}
-                                <div class="u-wysiwyg">
-                                    {{ tab.tab_content }}
-                                </div>
-                            </div>
-                        {% endfor %}
-                        </div>
-                    </div>
-                </section> #}
             {% endif %}
 
             {% if marketCards is not empty %}
