@@ -1,0 +1,86 @@
+/* ==========================================================================
+    Tables
+========================================================================== */
+
+.c-table {
+    position: relative;
+    display: block;
+}
+
+.c-table__header,
+.c-table__row {
+    display: grid;
+    grid-template-columns: 3fr repeat(3, 2fr);
+
+    // screen at or above 1200px
+    @include media(">=large") {
+        grid-template-columns: 2fr repeat(3, 1fr);
+    }
+}
+
+.c-table__header {
+    width: 100%;
+    margin-bottom: $gutter-xs;
+    padding-bottom: $gutter-xs;
+    border-bottom: $border-width solid $gray--darkest;
+
+    .c-table__cell {
+        @include tagline();
+        display: block;
+        padding: 0;
+        line-height: 1em;
+        white-space: nowrap;
+    }
+
+    // screen at or above 900px
+    @include media(">=medium") {
+        .c-table__cell {
+            font-size: $font-base-lg;
+        }
+    }
+}
+
+.c-table__row {
+    width: 100%;
+}
+
+.c-table__cell {
+    min-width: 0;
+    padding: 0 rem(4px);
+    font-size: $font-base-lg;
+    text-align: center;
+    line-height: $line-height;
+
+    &:first-child {
+        padding-left: 0;
+        font-weight: $font-semibold;
+        text-align: left;
+    }
+
+    &:not(:first-child) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    & > span {
+        display: inline-block;
+    }
+
+    .is-true {
+        color: $green;
+    }
+
+    .is-both {
+        color: $yellow;
+    }
+
+    .is-false {
+        color: $red;
+    }
+
+    // screen at or above 900px
+    @include media(">=medium") {
+        font-size: $font-base;
+    }
+}
