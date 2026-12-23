@@ -10,7 +10,7 @@
     & + & {
         margin-top: $gutter-sm;
         padding-top: $gutter-sm;
-        border-top: 2px $white--dark solid;
+        border-top: $border-width solid $white--dark;
     }
 
     &[open] {

@@ -6,7 +6,6 @@
 
 // Modules exports
 // =============================================================================
-export { default as AnimatedBackground } from './modules/AnimatedBackground';
 export { default as ChangeText } from './modules/ChangeText';
 export { default as CustomCursor } from './modules/CustomCursor';
 export { default as DrawSVG } from './modules/DrawSVG';
@@ -24,3 +23,4 @@ export { default as SwiperCards } from './modules/SwiperCards';
 export { default as SwiperGallery } from './modules/SwiperGallery';
 export { default as SwiperQuotes } from './modules/SwiperQuotes';
 export { default as SwiperSlides } from './modules/SwiperSlides';
+export { default as SwiperSubscriptions } from './modules/SwiperSubscriptions';

@@ -1,0 +1,31 @@
+/* ==========================================================================
+    Pills
+========================================================================== */
+
+.c-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $small-spacing;
+
+    // screen at or above 900px
+    @include media(">=medium") {
+    }
+}
+
+.c-pills__pill {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: math.div($small-spacing, 2) $small-spacing;
+    font-size: $font-base-sm;
+    font-weight: $font-semibold;
+    border: $border-width solid $yellow;
+    border-radius: $border-radius;
+
+    &::before {
+        content: "✔";
+        padding-right: rem(6px);
+        color: $yellow;
+    }
+}

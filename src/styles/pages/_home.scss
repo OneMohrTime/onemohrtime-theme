@@ -324,89 +324,41 @@
         padding-top: $gutter;
         padding-bottom: $gutter;
 
-        .c-repeater {
-            max-width: 100%;
-
-            &::before {
-                display: none;
-            }
-
-            &[open],
-            .c-repeater__summary:hover,
-            .c-repeater__summary:focus {
-                .c-repeater__title {
-                    transform: translateX(1.25em);
-                }
-                .c-media__svg {
-                    transform: translate(1em, -50%);
-                    opacity: 1;
-                }
-            }
-
-            &[open] {
-                .c-media__svg {
-                    transform: translate(1em, -50%) rotate(45deg) !important;
-                    color: $yellow;
-                }
-            }
-        }
-
-        .c-repeater__summary {
-            position: relative;
-
-            .c-media__svg {
-                position: absolute;
-                top: 50%;
-                right: 100%;
-                transform: translate(0, -50%);
-                transition: transform $speed $bezier-back,
-                            opacity $speed $bezier-slide;
-                opacity: 0;
-                font-size: $font-h4;
-                color: $black--lightest;
-            }
-        }
-
-        .c-repeater__title {
-            @include heading();
-            transition: transform $speed $bezier-slide;
-        }
-
-        .c-repeater__body {
-            strong {
-                @include tagline();
-                letter-spacing: rem(2px);
-                color: $gray--darkest;
-            }
-            .c-media {
-                display: none;
-            }
-        }
-
-        .u-headline {
+        .u-title {
             @include underlined();
             margin-bottom: $small-spacing;
         }
 
+        // screen at or above 900px
+        @include media(">=medium") {
+            display: flex;
+            align-items: flex-start;
+            column-gap: $gutter-sm;
+
+            .u-title {
+                margin-bottom: 0;
+            }
+
+            & > div {
+                flex: 0 1 50%;
+                max-width: 50%;
+            }
+        }
+
         // screen at or above 1200px
         @include media(">=large") {
+            column-gap: $gutter;
             padding-top: $gutter-lg;
             padding-bottom: $gutter-lg;
 
-            .c-repeater__body {
-                display: flex;
-                column-gap: $gutter-sm;
-                .u-wysiwyg {
-                    flex: 0 1 percentage(3/5);
-                }
-                .c-media {
-                    flex: 0 1 percentage(2/5);
-                    display: block;
-                }
-                .c-media__image {
-                    aspect-ratio: 1 / 1;
-                    object-fit: cover;
-                }
+            & > div:first-child {
+                flex-basis: percentage(2/5);
+                max-width: percentage(2/5);
+            }
+
+            & > div:last-child {
+                flex-basis: percentage(3/5);
+                max-width: percentage(3/5);
             }
         }
     }

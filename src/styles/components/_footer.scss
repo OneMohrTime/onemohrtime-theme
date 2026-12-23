@@ -19,12 +19,6 @@ $footer-border: 3px solid $black--lighter;
         flex-wrap: wrap;
         justify-content: space-between;
     }
-
-    // screen at or above 1500px
-    @include media(">=big") {
-        border-bottom-left-radius: $border-radius;
-        border-bottom-right-radius: $border-radius;
-    }
 }
 
 .c-footer__primary {

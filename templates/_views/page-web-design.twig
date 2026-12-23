@@ -1,0 +1,154 @@
+{# -- Base Page Layout -- #}
+{# ----------------------------------------------------------------- #}
+{% extends '_base/body.twig' %}
+
+{# -- Page Variables -- #}
+{# ----------------------------------------------------------------- #}
+{% set headline = post.meta('post_headline')|default(post.title) %}
+{% set subheadline = post.meta('post_subheadline')|default(null) %}
+{% set bannerImage = post.meta('banner_image') ?? post.thumbnail|default(null) %}
+{% set bannerImages = post.meta('banner_images')|default(null) %}
+{% set bannerVideo = post.meta('banner_video_embed')|default(null) %}
+{% set bannerType = post.meta('banner_type')|default('default') %}
+{% set button = post.meta('banner_button')|default(null) %}
+{% set subscriptions = post.meta('subscriptions')|default(null) %}
+{% set comparisons = post.meta('comparisons')|default(null) %}
+{% set pageBuilder = post.meta('section_builder')|default(null) %}
+
+{# -- Page Template -- #}
+{# ----------------------------------------------------------------- #}
+{% block content %}
+
+    <article class="o-page" data-module-scroll>
+
+        {% include '_components/banner.twig' with {
+            params: {
+                headline: headline,
+                text: subheadline,
+                style: bannerType,
+                image: bannerImage,
+                images: bannerImages,
+                video: bannerVideo,
+                button: button
+            }
+        } only %}
+
+        {% if subscriptions is not empty %}
+            <section class="o-section is-subscriptions">
+                {% if subscriptions.eyebrow %}
+                    <strong class="u-eyebrow">{{ subscriptions.eyebrow }}</strong>
+                {% endif %}
+                <h2 class="u-headline">{{ subscriptions.headline }}</h2>
+                {% if subscriptions.subheadline %}
+                    <p class="u-subheadline">{{ subscriptions.subheadline }}</p>
+                {% endif %}
+                {% if subscriptions.text %}
+                    <div class="u-wysiwyg">
+                        {{ subscriptions.text }}
+                    </div>
+                {% endif %}
+                {% if subscriptions.checkboxes %}
+                    <ul class="c-pills">
+                        {% for pill in subscriptions.checkboxes %}
+                            <li class="c-pills__pill">{{ pill.ability }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <div class="swiper" data-module-swiper-subscriptions>
+                    <ul class="swiper-wrapper">
+                        {% for card in subscriptions.cards %}
+                            <li class="swiper-slide">
+                                <figure class="c-card--subscription">
+                                    <h3 class="u-headline">{{ card.headline }}</h3>
+                                    <div class="c-price">
+                                        <span class="u-subheadline">${{ card.cost_month }}</span>/month
+                                    </div>
+                                    <div class="u-wysiwyg">
+                                        {{ card.text }}
+                                    </div>
+                                    {% include '_elements/button.twig' with {
+                                        params: {
+                                            url: card.booking_link.url,
+                                            text: card.booking_link.title,
+                                            target: card.booking_link.target
+                                        }
+                                    } only %}
+                                    <div class="u-checkboxes">
+                                        {{ card.includes }}
+                                    </div>
+                                </figure>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if comparisons is not empty %}
+            <section class="o-section is-comparisons">
+                <div class="u-wysiwyg">
+                    <h2 class="u-heading">{{ comparisons.headline }}</h2>
+                    {{ comparisons.text }}
+                </div>
+                <figure class="c-table">
+                    <div class="c-table__header">
+                        <div class="c-table__cell">
+                            <span>Website Feature</span>
+                        </div>
+                        <div class="c-table__cell">
+                            <span>AI Generator</span>
+                        </div>
+                        <div class="c-table__cell">
+                            <span>Agencies</span>
+                        </div>
+                        <div class="c-table__cell">
+                            <span>OneMohrTime</span>
+                        </div>
+                    </div>
+                    {% for row in comparisons.table %}
+                        <div class="c-table__row">
+                            <div class="c-table__cell">
+                                {{ row.feature }}
+                            </div>
+                            {% for field in ['offer_ai', 'offer_agency', 'offer_me'] %}
+                                {% set offer = attribute(row, field) %}
+                                <div class="c-table__cell">
+                                    {% if offer == 'true' %}
+                                        <span class="is-true" aria-label="Yes">
+                                            <svg class="c-media__svg" fill="currentColor" width="27.74" height="25.18" viewBox="0 0 27.74 25.18" xmlns="http://www.w3.org/2000/svg"><path d="m27.63.5c-.13-.23-.42-.5-1.01-.5h-2.88c-.76 0-1.16.36-1.34.63l-9.49 12.76-.62.89-2.86 3.85-4.12-5.64c-.2-.3-.6-.66-1.35-.66h-2.88c-.33 0-.6.1-.79.29-.24.24-.29.48-.29.64 0 .33.1.59.24.74l8.46 11.27c.19.26.49.41.81.41.33 0 .63-.15.82-.41l17.11-23.09c.43-.55.3-.97.19-1.18zm-18.01 17.87s0 0 0 0z"/></svg>
+                                        </span>
+                                    {% elseif offer == 'both' %}
+                                        <span class="is-both" aria-label="Varies">
+                                            <svg class="c-media__svg" fill="currentColor" width="30.08" height="8.86" viewBox="0 0 30.08 8.86" xmlns="http://www.w3.org/2000/svg"><path d="m18.18 8.24q-1.51-.61-3.67-1.83-1.66-.87-2.92-1.37t-2.77-.5q-3.53 0-5.47 2.95c-.1.19-.25.31-.44.36q-.29.07-.57-.15l-2.02-1.36q-.5-.44-.22-.94 1.09-2.45 3.39-3.92 2.3-1.48 5.18-1.48 1.8 0 3.14.47 1.33.47 3.06 1.4.35.22 1.61.94 1.26.72 2.56 1.11 1.3.4 2.59.4 1.59 0 2.56-.72.97-.72 2.2-2.16.43-.58 1-.22l2.31 1.52q.57.43.28.93-1.36 2.38-3.42 3.78-2.05 1.41-4.71 1.41-2.16 0-3.67-.62z"/></svg>
+                                        </span>
+                                    {% else %}
+                                        <span class="is-false" aria-label="No">
+                                            <svg class="c-media__svg" fill="currentColor" width="24.19" height="24.19" viewBox="0 0 24.19 24.19" xmlns="http://www.w3.org/2000/svg"><path d="m24.19 3.02c0 .2-.07.36-.21.51l-8.43 8.42q-.21.22 0 .43l8.28 8.28c.15.15.22.32.22.51s-.07.36-.22.5l-2.16 2.16c-.14.15-.31.22-.5.22s-.36-.07-.51-.22l-8.28-8.28c-.14-.14-.28-.14-.43 0l-8.42 8.43c-.15.14-.31.21-.51.21s-.36-.07-.5-.21l-2.16-2.09c-.14-.15-.22-.31-.22-.51s.08-.36.22-.5l8.5-8.5q.21-.21 0-.43l-8.64-8.64q-.22-.21-.22-.5c0-.19.07-.36.22-.51l2.08-2.08q.22-.22.51-.22t.5.22l8.64 8.64c.15.14.29.14.43 0l8.5-8.5q.22-.22.5-.22c.2 0 .36.08.51.22l2.09 2.16c.14.14.21.31.21.5z"/></svg>
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </figure>
+            </section>
+        {% endif %}
+
+        {% include '_partials/page-builder.twig' with {
+            params: {
+                sections: pageBuilder
+            }
+        } only %}
+
+        {% if relatedPosts is not empty %}
+            <footer class="o-page__related has-{{ relatedPosts|length }}-columns">
+                <h3 class="u-subheadline" data-scroll-trigger>Related Reading</h3>
+                {% include '_components/related-posts.twig' with {
+                    related: relatedPosts
+                } only %}
+            </footer>
+        {% endif %}
+
+    </article>
+
+{% endblock %}
