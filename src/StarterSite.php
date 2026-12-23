@@ -90,14 +90,17 @@ class StarterSite extends Site {
      * This is where you load the frontend CSS & JS files
      */
     public function load_scripts() {
+        $css_path = get_template_directory() . '/assets/css/app.css';
+        $js_path = get_template_directory() . '/assets/js/app.js';
+
         // Main "screen" stylesheet
-        wp_enqueue_style( 'main', get_template_directory_uri() . '/assets/css/app.css', array(), null, 'screen' );
+        wp_enqueue_style( 'main', get_template_directory_uri() . '/assets/css/app.css', array(), filemtime( $css_path ), 'screen' );
 
         // Google Webfonts
         wp_enqueue_style( 'fonts', 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap', array(), null, 'screen' );
 
         // Main script file
-        wp_enqueue_script( 'main', get_template_directory_uri() . '/assets/js/app.js', array(), null, true );
+        wp_enqueue_script( 'main', get_template_directory_uri() . '/assets/js/app.js', array(), filemtime( $js_path ), true );
 
          // Filter to add defer attribute to the main script
         add_filter( 'script_loader_tag', function( $tag, $handle ) {
