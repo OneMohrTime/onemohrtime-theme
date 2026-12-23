@@ -27,9 +27,7 @@
     .c-table__cell {
         @include tagline();
         display: block;
-        padding: 0;
         line-height: 1em;
-        white-space: nowrap;
     }
 
     // screen at or above 900px
@@ -38,15 +36,30 @@
             font-size: $font-base-lg;
         }
     }
+
+    // screen below 900px
+    @include media("<medium") {
+        .c-table__cell {
+            span {
+                @include ellipsis();
+            }
+        }
+    }
 }
 
 .c-table__row {
     width: 100%;
+
+    &:not(:last-child) {
+        margin-bottom: rem(8px);
+        padding-bottom: rem(8px);
+        border-bottom: $border-width dotted $gray--darkest;
+    }
 }
 
 .c-table__cell {
     min-width: 0;
-    padding: 0 rem(4px);
+    padding: 0 0.5em;
     font-size: $font-base-lg;
     text-align: center;
     line-height: $line-height;

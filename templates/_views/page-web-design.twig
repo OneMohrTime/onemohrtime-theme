@@ -54,30 +54,32 @@
                         {% endfor %}
                     </ul>
                 {% endif %}
-                <div class="c-grid has-{{ subscriptions.cards|length }}-columns">
-                    {% for card in subscriptions.cards %}
-                        <div class="c-grid__item">
-                            <figure class="c-card--subscription">
-                                <h3 class="u-headline">{{ card.headline }}</h3>
-                                <div class="c-price">
-                                    <span class="u-subheadline">${{ card.cost_month }}</span>/month
-                                </div>
-                                <div class="u-wysiwyg">
-                                    {{ card.text }}
-                                </div>
-                                {% include '_elements/button.twig' with {
-                                    params: {
-                                        url: card.booking_link.url,
-                                        text: card.booking_link.title,
-                                        target: card.booking_link.target
-                                    }
-                                } only %}
-                                <div class="u-checkboxes">
-                                    {{ card.includes }}
-                                </div>
-                            </figure>
-                        </div>
-                    {% endfor %}
+                <div class="swiper" data-module-swiper-subscriptions>
+                    <ul class="swiper-wrapper">
+                        {% for card in subscriptions.cards %}
+                            <li class="swiper-slide">
+                                <figure class="c-card--subscription">
+                                    <h3 class="u-headline">{{ card.headline }}</h3>
+                                    <div class="c-price">
+                                        <span class="u-subheadline">${{ card.cost_month }}</span>/month
+                                    </div>
+                                    <div class="u-wysiwyg">
+                                        {{ card.text }}
+                                    </div>
+                                    {% include '_elements/button.twig' with {
+                                        params: {
+                                            url: card.booking_link.url,
+                                            text: card.booking_link.title,
+                                            target: card.booking_link.target
+                                        }
+                                    } only %}
+                                    <div class="u-checkboxes">
+                                        {{ card.includes }}
+                                    </div>
+                                </figure>
+                            </li>
+                        {% endfor %}
+                    </ul>
                 </div>
             </section>
         {% endif %}
@@ -90,10 +92,18 @@
                 </div>
                 <figure class="c-table">
                     <div class="c-table__header">
-                        <div class="c-table__cell">Website Feature</div>
-                        <div class="c-table__cell">AI Generator</div>
-                        <div class="c-table__cell">Agencies</div>
-                        <div class="c-table__cell">OneMohrTime</div>
+                        <div class="c-table__cell">
+                            <span>Website Feature</span>
+                        </div>
+                        <div class="c-table__cell">
+                            <span>AI Generator</span>
+                        </div>
+                        <div class="c-table__cell">
+                            <span>Agencies</span>
+                        </div>
+                        <div class="c-table__cell">
+                            <span>OneMohrTime</span>
+                        </div>
                     </div>
                     {% for row in comparisons.table %}
                         <div class="c-table__row">
