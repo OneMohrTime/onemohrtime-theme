@@ -1,0 +1,104 @@
+/* ==========================================================================
+    Web Design
+========================================================================== */
+
+.t-page.is-web-design {
+
+    .o-section.is-subscriptions {
+        @include padding();
+        margin-top: $gutter;
+        margin-bottom: $gutter;
+
+        & > .u-eyebrow {
+            margin-bottom: $small-spacing;
+        }
+
+        & > .u-subheadline {
+            margin-top: $small-spacing;
+            margin-bottom: $small-spacing;
+            font-size: $font-h6;
+            font-weight: $font-bold;
+        }
+
+        & > .u-wysiwyg {
+            margin-top: $base-spacing;
+            margin-bottom: $small-spacing;
+        }
+
+        .c-pills {
+            margin-top: $small-spacing;
+            margin-bottom: $large-spacing;
+        }
+
+        .c-card--subscription {
+            .u-checkboxes{
+                line-height: $heading-height;
+            }
+            h4 {
+                @include caption();
+                margin-top: $base-spacing;
+                margin-bottom: $small-spacing;
+            }
+            ul {
+                padding-left: $gutter-sm;
+            }
+            li {
+                &::marker {
+                    content: '✔  ';
+                    color: $yellow;
+                }
+            }
+        }
+
+        // screen at or above 900px
+        @include media(">=medium") {
+            margin-top: $gutter-lg;
+            margin-bottom: $gutter-lg;
+        }
+    }
+
+    .o-section.is-comparisons {
+        @include padding();
+        padding-top: $gutter;
+        padding-bottom: $gutter;
+        background-color: $black;
+        color: $white;
+
+        .c-table {
+            margin-top: $base-spacing;
+        }
+
+        // screen at or above 900px
+        @include media(">=medium") {
+            display: flex;
+            align-items: flex-start;
+            column-gap: $gutter-sm;
+            padding-top: $gutter-lg;
+            padding-bottom: $gutter-lg;
+
+            .c-table {
+                flex: 1 0 percentage(2/3);
+                margin-top: 0;
+            }
+
+            .u-wysiwyg {
+                flex: 0 1 percentage(1/3);
+            }
+        }
+
+        // screen at or above 1200px
+        @include media(">=large") {
+            column-gap: $gutter;
+
+            .c-table {
+                flex: 1 0 percentage(3/5);
+                margin-top: 0;
+            }
+
+            .u-wysiwyg {
+                flex: 0 1 percentage(2/5);
+            }
+        }
+    }
+
+}

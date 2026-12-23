@@ -58,3 +58,40 @@
         outline-offset: $focus-offset;
     }
 }
+
+/**
+ * === SUBSCRIPTION CARDS ===
+ */
+
+.c-card--subscription {
+    padding: $gutter-sm;
+    border: $border-width solid $black--lightest;
+    border-radius: $border-radius;
+
+    .u-headline {
+        @include subheadline();
+        @include underlined();
+    }
+
+    .u-subheadline {
+        @include subheadline();
+        margin-bottom: $gutter-sm;
+    }
+
+    .c-price {
+        font-weight: $font-semibold;
+    }
+
+    .u-wysiwyg {
+        margin-top: $base-spacing;
+        margin-bottom: $base-spacing;
+        font-size: $font-base;
+        line-height: $heading-height;
+    }
+
+    .c-button {
+        display: block;
+        margin-top: $base-spacing;
+        margin-bottom: $base-spacing;
+    }
+}
