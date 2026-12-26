@@ -21,6 +21,25 @@ $footer-border: 3px solid $black--lighter;
     }
 }
 
+.c-footer__breadcrumbs {
+    @include caption();
+    padding-bottom: $gutter-sm;
+    text-align: center;
+
+    a {
+        @include inline-link();
+        &::before {
+            height: rem(4px);
+            background-color: $gray--darkest;
+        }
+    }
+
+    // screen at or above 900px
+    @include media(">=medium") {
+        flex: 1 1 100%;
+    }
+}
+
 .c-footer__primary {
     width: 100%;
     margin-bottom: $gutter;
