@@ -57,6 +57,12 @@
     }
 }
 
+.c-table__key {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+}
+
 .c-table__cell {
     min-width: 0;
     padding: 0 0.5em;
