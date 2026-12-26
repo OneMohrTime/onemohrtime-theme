@@ -20,6 +20,15 @@
     <section id="colophon" class="c-footer">
         <h2 class="u-screen-reader-text">Footer Info</h2>
 
+        {% if not function('is_front_page') and function('function_exists', 'yoast_breadcrumb') %}
+            {% set breadcrumbs = function('yoast_breadcrumb', '', '', false) %}
+            {% if breadcrumbs %}
+                <nav class="c-footer__breadcrumbs" aria-label="Breadcrumbs">
+                    {{ breadcrumbs|raw }}
+                </nav>
+            {% endif %}
+        {% endif %}
+
         <div class="c-footer__primary">
             <div class="c-footer__branding">
                 {% if this.logo %}
